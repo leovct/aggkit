@@ -16,6 +16,9 @@ import (
 	"github.com/ethereum/go-ethereum/common"
 )
 
+// HashSignerChainID is passed to hash-only signers: go-ethereum >= 1.17 panics on chain ID 0.
+const HashSignerChainID = 1
+
 // OptimisticSignatureCalculatorImpl implements the OptimisticSignatureCalculator interface.
 type OptimisticSignatureCalculatorImpl struct {
 	queryAggregationProofPublicValues OptimisticAggregationProofPublicValuesQuerier
@@ -34,7 +37,7 @@ func NewOptimisticSignatureCalculatorImpl(
 	if err != nil {
 		return nil, fmt.Errorf("newOptimisticSignatureCalculatorImpl.NewAggchainfep Err: %w", err)
 	}
-	signer, err := signer.NewSigner(ctx, 0, cfg.TrustedSequencerKey, "optimistic", logger)
+	signer, err := signer.NewSigner(ctx, HashSignerChainID, cfg.TrustedSequencerKey, "optimistic", logger)
 	if err != nil {
 		return nil, fmt.Errorf("optimistic. error NewSigner. Err: %w", err)
 	}

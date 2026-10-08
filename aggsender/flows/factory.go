@@ -133,7 +133,7 @@ func initializeSigner(
 	signerCfg signerTypes.SignerConfig,
 	logger *log.Logger,
 ) (signerTypes.Signer, error) {
-	signer, err := signer.NewSigner(ctx, 0, signerCfg, aggkitcommon.AGGSENDER, logger)
+	signer, err := signer.NewSigner(ctx, optimistic.HashSignerChainID, signerCfg, aggkitcommon.AGGSENDER, logger)
 	if err != nil {
 		return nil, fmt.Errorf("error NewSigner. Err: %w", err)
 	}
